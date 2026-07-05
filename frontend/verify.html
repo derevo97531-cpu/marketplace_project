@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Подтверждение кода</title>
+    <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body class="auth-page">
+    <div class="container">
+        <div class="auth-box verify-box">
+            <h1>🏪 Маркетплейс</h1>
+            <h2>Подтверждение кода</h2>
+
+            <p id="verify-message">Код отправлен на ваш номер телефона</p>
+
+            <form id="verify-form">
+                <div class="form-group">
+                    <label for="verify-code">Введите код из SMS</label>
+                    <input
+                        type="text"
+                        id="verify-code"
+                        placeholder="Введите 6-значный код"
+                        maxlength="6"
+                        required
+                    />
+                </div>
+                <div id="verify-error" class="error-message"></div>
+                <button type="submit" class="btn btn-primary">Подтвердить</button>
+            </form>
+
+            <div class="verify-actions">
+                <button id="resend-btn" class="btn btn-secondary">Отправить код повторно</button>
+                <span id="timer">Осталось: <span id="timer-count">3:00</span></span>
+            </div>
+
+            <a href="index.html" class="back-link">← Назад к входу</a>
+        </div>
+    </div>
+
+    <script src="scripts/verify.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1>🏪 Маркетплейс</h1>
+            <nav class="nav">
+                <button class="nav-btn" id="catalog-btn">Каталог</button>
+                <button class="nav-btn" id="orders-btn">📦 Заказы</button>
+                <button class="nav-btn" id="profile-btn">👤 Профиль</button>
+                <button id="logout-btn" class="nav-btn logout">Выйти</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <h2>🛒 Корзина</h2>
+        <div id="cart-container">
+            <div id="cart-items"></div>
+            <div id="cart-summary">
+                <p id="cart-total">Итого: 0 ₽</p>
+                <button id="checkout-btn" class="btn btn-success" disabled>Оформить заказ</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="scripts/cart.js"></script>
+</body>
+</html>

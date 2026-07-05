@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Вход / Регистрация</title>
+    <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body class="auth-page">
+    <div class="container">
+        <div class="auth-box">
+            <h1>🏪 Маркетплейс</h1>
+
+            <!-- Переключатель режимов -->
+            <div class="tabs">
+                <button class="tab active" data-tab="login">Вход</button>
+                <button class="tab" data-tab="register">Регистрация</button>
+            </div>
+
+            <!-- Форма входа -->
+            <form id="login-form" class="auth-form active">
+                <h2>Вход в аккаунт</h2>
+                <div class="form-group">
+                    <label for="login-phone">Номер телефона</label>
+                    <input
+                        type="tel"
+                        id="login-phone"
+                        placeholder="+7 (900) 123-45-67"
+                        required
+                    />
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Пароль</label>
+                    <input
+                        type="password"
+                        id="login-password"
+                        placeholder="Введите пароль"
+                        required
+                    />
+                </div>
+                <div id="login-error" class="error-message"></div>
+                <button type="submit" class="btn btn-primary">Войти</button>
+            </form>
+
+            <!-- Форма регистрации -->
+            <form id="register-form" class="auth-form">
+                <h2>Регистрация</h2>
+                <div class="form-group">
+                    <label for="register-phone">Номер телефона</label>
+                    <input
+                        type="tel"
+                        id="register-phone"
+                        placeholder="+7 (900) 123-45-67"
+                        required
+                    />
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Пароль</label>
+                    <input
+                        type="password"
+                        id="register-password"
+                        placeholder="Минимум 8 символов"
+                        required
+                    />
+                </div>
+                <div id="register-error" class="error-message"></div>
+                <button type="submit" class="btn btn-success">Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="scripts/auth.js"></script>
+</body>
+</html>

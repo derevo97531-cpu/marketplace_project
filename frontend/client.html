@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Маркетплейс</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1>🏪 Маркетплейс</h1>
+            <nav class="nav">
+                <button class="nav-btn" id="catalog-btn">Каталог</button>
+                <button class="nav-btn" id="cart-btn">🛒 Корзина</button>
+                <button class="nav-btn" id="orders-btn">📦 Заказы</button>
+                <button class="nav-btn" id="profile-btn">👤 Профиль</button>
+                <button id="logout-btn" class="nav-btn logout">Выйти</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <h2>Товары</h2>
+        <div id="products-grid" class="products-grid">
+            <!-- Карточки товаров загружаются через JS -->
+        </div>
+    </main>
+
+    <script src="scripts/client.js"></script>
+</body>
+</html>

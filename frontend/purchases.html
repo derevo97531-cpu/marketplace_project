@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Покупки</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1>🏪 Маркетплейс</h1>
+            <nav class="nav">
+                <button class="nav-btn" data-page="catalog">Каталог</button>
+                <button class="nav-btn" data-page="cart">🛒 Корзина</button>
+                <button class="nav-btn" data-page="orders">📦 Заказы</button>
+                <button class="nav-btn" data-page="profile">👤 Профиль</button>
+                <button id="logout-btn" class="nav-btn logout">Выйти</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <h2>✅ Мои покупки</h2>
+        <div id="purchases-container">
+            <!-- Загружается через JS -->
+        </div>
+    </main>
+
+    <script src="scripts/purchases.js"></script>
+</body>
+</html>
