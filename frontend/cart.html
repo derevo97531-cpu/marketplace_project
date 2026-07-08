@@ -23,9 +23,21 @@
         <h2>🛒 Корзина</h2>
         <div id="cart-container">
             <div id="cart-items"></div>
+
             <div id="cart-summary">
-                <p id="cart-total">Итого: 0 ₽</p>
-                <button id="checkout-btn" class="btn btn-success" disabled>Оформить заказ</button>
+                <div class="summary-left">
+                    <p id="cart-total">Итого: 0 ₽</p>
+                </div>
+                <div class="summary-right">
+                    <!-- ✅ Выбор пункта выдачи -->
+                    <div class="form-group pickup-select">
+                        <label for="pickup-point">Пункт выдачи</label>
+                        <select id="pickup-point" disabled>
+                            <option value="">Загрузка пунктов...</option>
+                        </select>
+                    </div>
+                    <button id="checkout-btn" class="btn btn-success" disabled>Оформить заказ</button>
+                </div>
             </div>
         </div>
     </main>

@@ -37,7 +37,7 @@ class UpdateUser(BaseModel):
     email: EmailStr | None = None
 
 
-class StatusUser(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    is_admin: bool
+# class StatusUser(BaseModel):
+#     model_config = ConfigDict(from_attributes=True)
+#
+#     is_admin: bool

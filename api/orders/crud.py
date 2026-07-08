@@ -1,28 +1,29 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
+from sqlalchemy.orm import selectinload
 
-from api.orders.schemes import CreateOrder, UpdateOrder
-from core.models import Users, Orders
+from api.orders.schemes import CreateOrder, UpdateOrderClient
+from core.models import Orders
 
 
 async def get_order(id: int, session: AsyncSession) -> Orders | None:
     return await session.get(Orders, id)
 
 
-async def get_orders(session: AsyncSession) -> list[Orders]:
+async def get_orders_by_user_id(session: AsyncSession) -> list[Orders]:
     stmt = select(Orders).order_by(Orders.updated_at)
     orders = await session.execute(stmt)
     return list(orders.scalars())
 
 
-async def create_order(data: CreateOrder, session: AsyncSession) -> Orders:
-    order = Orders(**data.model_dump())
+async def create_order(user_id: int, data: CreateOrder, session: AsyncSession) -> Orders:
+    order = Orders(user_id=user_id, **data.model_dump())
     session.add(order)
     await session.commit()
     return order
 
 
-async def update_order(order: Orders, data: UpdateOrder, session: AsyncSession) -> Orders:
+async def update_order(order: Orders, data: UpdateOrderClient, session: AsyncSession) -> Orders:
     for key, val in data.model_dump(exclude_unset=True).items():
         setattr(order, key, val)
     await session.commit()

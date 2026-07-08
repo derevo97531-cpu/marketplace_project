@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 from .service.security import verify_password, get_access_token
-from api.auth.schemes import LoginForm, VerifyRequest, RegistrationForm, VerifyRegistration, Token, StatusUser
+from api.auth.schemes import LoginForm, VerifyRequest, RegistrationForm, VerifyRegistration, Token
 from core.db_helper import db_helper
 from .crud import get_user_by_phone, create_user
 from .sms_control.sms import verify_otp, request_otp

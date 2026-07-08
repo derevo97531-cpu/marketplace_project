@@ -5,7 +5,6 @@ from core.models.orders import OrdersStatus, OrderPayment
 
 
 class CreateOrder(BaseModel):
-    user_id: int
     point_id: int
     status: OrdersStatus
     payment_method: OrderPayment
@@ -15,14 +14,13 @@ class CreateOrder(BaseModel):
     expected_at: date
 
 
-class UpdateOrder(BaseModel):
-    user_id: int | None = None
+class UpdateOrderClient(BaseModel):
     point_id: int | None = None
+
+
+
+class UpdateOrderAdmin(BaseModel):
     status: OrdersStatus | None = None
-    payment_method: OrderPayment | None = None
-    price: int | None = None
-    image_url: str | None = None
-    quantity: int | None = None
     expected_at: date | None = None
 
 
@@ -32,3 +30,7 @@ class GetOrder(CreateOrder):
     id: int
 
 
+class CreateOrderFromDeferred(BaseModel):
+    deferred_id: int
+    point_id: int
+    payment: OrderPayment

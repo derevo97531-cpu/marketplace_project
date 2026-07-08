@@ -13,12 +13,12 @@ from .dependencies import get_point_by_id
 router = APIRouter(prefix="/point")
 
 
-@router.get("/admin/", response_model=list[GetPoint])
+@router.get("/", response_model=list[GetPoint])
 async def get_points(session: AsyncSession = Depends(db_helper.session_dependency)):
     return await crud.get_points(session)
 
 
-@router.get("/admin/{id}/", response_model=GetPoint)
+@router.get("/{id}/", response_model=GetPoint)
 async def get_point(id: int, session: AsyncSession = Depends(db_helper.session_dependency)):
     return await crud.get_point(id, session)
 

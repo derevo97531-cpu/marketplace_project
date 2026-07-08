@@ -21,12 +21,12 @@ async def send_verification_code(phone_number: str, code: str) -> dict:
 
     async with httpx.AsyncClient() as client:
         try:
+            print(f"Номер: {phone_number}, код: {code}")
             response = await client.post(
                 config.SMS_GATE_URL,
                 json=payload,
                 timeout=10.0
             )
-            print(f"Номер: {phone_number}, код: {code}")
             if response.status_code != 200:
                 raise HTTPException(status_code=500,
                                     detail=f"Ошибка SMS-шлюза {response.text}")
